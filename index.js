@@ -10,6 +10,7 @@
  * getFirst([true,false,true]); // true
  */
 export function getFirst(array) {
+  return array[0];
   // TODO
 }
 
@@ -25,6 +26,7 @@ export function getFirst(array) {
  * getLast([true,false,true]); // true
  */
 export function getLast(array) {
+  return array[array.length - 1];
   // TODO
 }
 
@@ -42,8 +44,14 @@ export function getLast(array) {
  * getFirstLast([42]); // [42]
  */
 export function getFirstLast(array) {
-  // TODO
-}
+  if (array.length === 0) {
+    return [];
+  }
+  if (array.length === 1) {
+    return array;
+  }
+  return [array[0], array[array.length - 1]];
+} // TODO
 
 /**
  * @param {string} str1 - the first string
@@ -59,8 +67,16 @@ export function getFirstLast(array) {
  * sharesFirstLetter("cat", "dog"); // false
  */
 export function sharesFirstLetter(str1, str2) {
-  // TODO
+  if (str1.length === 0) {
+    return false;
+  }
+  if (str2.length === 0) {
+    return false;
+  }
+  return str1[0] === str2[0];
 }
+
+// TODO
 
 /**
  * @param {number[]} numbers - an array of numbers
@@ -74,6 +90,11 @@ export function sharesFirstLetter(str1, str2) {
  * quintuple([]); // []
  */
 export function quintuple(numbers) {
+  const result = [];
+  for (let i = 0; i < numbers.length; i++) {
+    result.push(numbers[i] * 5);
+  }
+  return result;
   // TODO
 }
 
@@ -95,8 +116,15 @@ export function quintuple(numbers) {
  * pluralize([]); // []
  */
 export function pluralize(words) {
-  // TODO
+  const result = [];
+  for (let i = 0; i < words.length; i++) {
+    if (words[i].endsWith("s")) {
+      result.push(words[i] + "es");
+    } else result.push(words[i] + "s");
+  }
+  return result;
 }
+// TODO
 
 /**
  * @param {boolean[]} attendance - an array representing student attendance
@@ -112,8 +140,15 @@ export function pluralize(words) {
  * countAttendance([]); // 0
  */
 export function countAttendance(attendance) {
-  // TODO
+  let count = 0;
+  for (let i = 0; i < attendance.length; i++) {
+    if (attendance[i] === true) {
+      count++;
+    }
+  }
+  return count;
 }
+// TODO
 
 /**
  * @param {string[]} sentence - an array of words
@@ -128,8 +163,18 @@ export function countAttendance(attendance) {
  * getLongestWord(["a", "ab", "abc"]); // "abc"
  */
 export function getLongestWord(sentence) {
-  // TODO
+  if (sentence.length === 0) {
+    return null;
+  }
+  let longest = sentence[0];
+  for (let i = 1; i < sentence.length; i++) {
+    if (sentence[i].length > longest.length) {
+      longest = sentence[i];
+    }
+  }
+  return longest;
 }
+// TODO
 
 /**
  * @param {string[]} playlist - an array of song titles
@@ -145,8 +190,17 @@ export function getLongestWord(sentence) {
  * findSong([], "Midnight Drive"); // -1
  */
 export function findSong(playlist, song) {
-  // TODO
+  if (playlist.length === 0) {
+    return -1;
+  }
+  for (let i = 0; i < playlist.length; i++) {
+    if (playlist[i] === song) {
+      return i;
+    }
+  }
+  return -1;
 }
+// TODO
 
 /**
  * @param {string[][]} map - a 2D array in which each element is a string that
@@ -162,5 +216,13 @@ export function findSong(playlist, song) {
  * findSpy([["tree","lamp"],["pigeon","guard"]]); // null
  */
 export function findSpy(map) {
+  for (let x = 0; x < map.length; x++) {
+    for (let y = 0; y < map[x].length; y++) {
+      if (map[x][y] === "spy") {
+        return [x, y];
+      }
+    }
+  }
+  return null;
   // TODO
 }
